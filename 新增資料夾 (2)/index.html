@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音樂調性隨機抽籤</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f9; }
+        h3 { color: #333; margin-bottom: 5px; }
+        textarea { 
+            width: 100%; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button { 
+            width: 100%;
+            padding: 15px; 
+            font-size: 18px; 
+            margin-top: 20px; 
+            cursor: pointer; 
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:active { background-color: #0056b3; }
+        #result { 
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e7f3ff;
+            border-left: 5px solid #007bff;
+            font-weight: bold; 
+            color: #0056b3; 
+            font-size: 22px; 
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h3>組別 A (大調名單)</h3>
+    <textarea id="groupA" rows="8">C major
+G major
+D major
+A major
+E major
+B major
+F major
+Bb major
+Eb major
+Ab major
+Db major
+Gb major</textarea>
+    
+    <h3>組別 B (小調名單)</h3>
+    <textarea id="groupB" rows="8">Am
+Em
+Bm
+F#m
+C#m
+G#m
+Dm
+Gm
+Cm
+Fm
+Bbm
+Ebm</textarea>
+    
+    <button onclick="draw()">🎲 隨機各抽一個</button>
+    <p id="result">尚未抽籤</p>
+
+    <script>
+        // 頁面載入時，先檢查是否有上次儲存的名單，若無則顯示上面的預設值
+        window.onload = function() {
+            if (localStorage.getItem('groupA_music')) {
+                document.getElementById('groupA').value = localStorage.getItem('groupA_music');
+            }
+            if (localStorage.getItem('groupB_music')) {
+                document.getElementById('groupB').value = localStorage.getItem('groupB_music');
+            }
+        };
+
+        function draw() {
+            const textA = document.getElementById('groupA').value;
+            const textB = document.getElementById('groupB').value;
+
+            // 儲存目前框內的內容
+            localStorage.setItem('groupA_music', textA);
+            localStorage.setItem('groupB_music', textB);
+
+            const listA = textA.split('\n').filter(n => n.trim() !== "");
+            const listB = textB.split('\n').filter(n => n.trim() !== "");
+            
+            if (listA.length === 0 || listB.length === 0) {
+                alert("請確保兩組都有名單！");
+                return;
+            }
+
+            const pickA = listA[Math.floor(Math.random() * listA.length)];
+            const pickB = listB[Math.floor(Math.random() * listB.length)];
+
+            document.getElementById('result').innerHTML = `抽籤結果：<br><span style="color:#d9534f;">${pickA}</span> & <span style="color:#5bc0de;">${pickB}</span>`;
+        }
+    </script>
+</body>
+</html>
